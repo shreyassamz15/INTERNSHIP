@@ -1,0 +1,14 @@
+.venv
+.git
+.gitignore
+.env
+.env.*
+*.log
+__pycache__
+*.pyc
+server.err.log
+server.out.log
+*.pptx
+*.docx
+mlruns
+tests

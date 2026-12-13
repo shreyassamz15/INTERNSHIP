@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarGuide AI — Karnataka Admission &amp; Scholarship RAG Assistant</title>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i class="fa-solid fa-graduation-cap brand-icon"></i>
+        <div class="brand-text">
+          <span class="brand-title">ScholarGuide AI</span>
+          <span class="brand-subtitle">Karnataka Admission &amp; Scholarship RAG Assistant</span>
+        </div>
+      </div>
+
+      <div class="nav-status-badge">
+        <span class="status-dot"></span>
+        <span class="status-text">Guidance, Scholarship &amp; RAG Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Secondary Tab Navigation Bar -->
+  <nav class="tab-nav">
+    <div class="tab-container">
+      <button class="tab-btn active" data-tab="tab-karnataka"><i class="fa-solid fa-graduation-cap text-accent"></i> Karnataka Guide &amp; Scholarships</button>
+      <button class="tab-btn" data-tab="tab-rag"><i class="fa-solid fa-robot"></i> RAG &amp; AI Assistant</button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="main-content">
+
+    <!-- KARNATAKA ADMISSION GUIDE & SCHOLARSHIP ASSISTANT TAB (ACTIVE BY DEFAULT) -->
+    <section id="tab-karnataka" class="tab-pane active">
+      <div class="hero-card margin-bottom-sm">
+        <div class="hero-content">
+          <span class="hero-pill"><i class="fa-solid fa-location-dot"></i> Dedicated Karnataka KEA / COMEDK Module</span>
+          <h1 class="hero-title">Karnataka Engineering Admission Guide &amp; Scholarship Assistant</h1>
+          <p class="hero-desc">
+            Complete decision support for Karnataka 12th students: KCET vs COMEDK seat rank estimator, fee waivers (TFW), SSP Post-Matric fee reimbursement, Vidyasiri hostel allowances, and college rankings for RVCE, BMSCE, MSRIT, PESU, NITK, UVCE &amp; SJCE.
+          </p>
+        </div>
+      </div>
+
+      <div class="card margin-top-sm" style="margin-bottom:16px;">
+        <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;">
+          <div>
+            <strong><i class="fa-solid fa-camera text-accent"></i> Multimodal Rank Card / Certificate Scanner</strong>
+            <div style="font-size:0.8rem;color:#94a3b8;">Upload a KCET/COMEDK rank card or income/caste certificate image to auto-fill rank, category &amp; income.</div>
+          </div>
+          <form id="form-multimodal-scan" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="file" id="scan-file-input" accept="image/*,.txt" style="max-width:230px;font-size:0.82rem;">
+            <button type="submit" class="btn btn-accent btn-sm"><i class="fa-solid fa-wand-magic-sparkles"></i> Scan &amp; Auto-Fill</button>
+          </form>
+          <div id="scan-status-msg" style="width:100%;font-size:0.8rem;color:#38bdf8;display:none;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2col margin-top">
+        <!-- Module A: Scholarship & Fee Concession Calculator -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-hand-holding-dollar text-accent"></i> SSP &amp; AICTE Fee Concession Calculator</h3>
+          </div>
+          <div class="card-body">
+            <form id="form-karnataka-scholarship">
+              <div class="grid-2col">
+                <div class="form-group">
+                  <label>Candidate Category</label>
+                  <select id="kar-category">
+                    <option value="General">General / Unreserved</option>
+                    <option value="2A">Category 2A</option>
+                    <option value="2B">Category 2B</option>
+                    <option value="3A">Category 3A</option>
+                    <option value="3B">Category 3B</option>
+                    <option value="SC">SC (Scheduled Caste)</option>
+                    <option value="ST">ST (Scheduled Tribe)</option>
+                    <option value="Cat-1">Category-1</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Family Annual Income (Lakhs)</label>
+                  <input type="number" id="kar-income" value="1.8" step="any" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label>KCET Rank</label>
+                  <input type="number" id="kar-rank" value="4500" required>
+                </div>
+                <div class="form-group">
+                  <label>Annual Tuition Fee (INR)</label>
+                  <input type="number" id="kar-fee" value="112000" required>
+                </div>
+              </div>
+
+              <div class="margin-top" style="display:flex; gap:16px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="kar-kannada-med"> Rural / Kannada Medium Quota
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full margin-top"><i class="fa-solid fa-calculator"></i> Calculate Eligible Karnataka Scholarships</button>
+            </form>
+
+            <div class="margin-top" id="kar-scholarship-results">
+              <!-- Output rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Module B: KCET / COMEDK College Match Finder -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-building-columns text-accent"></i> Karnataka Top Engineering Colleges Finder</h3>
+          </div>
+          <div class="card-body">
+            <form id="form-karnataka-guide">
+              <div class="form-group margin-bottom-sm">
+                <label><i class="fa-solid fa-magnifying-glass text-accent"></i> Search College Name, Short Name, or KEA CET / COMEDK Code</label>
+                <input type="text" id="kar-search-query" placeholder="e.g. RVCE, BMSCE, MSRIT, PESU, E001, E003, E005, E045, Dayananda Sagar, BMSIT">
+              </div>
+
+              <div class="grid-2col">
+                <div class="form-group">
+                  <label>Entrance Exam Quota</label>
+                  <select id="kar-exam">
+                    <option value="KCET">KCET (KEA State Govt Quota)</option>
+                    <option value="COMEDK">COMEDK (Private Quota)</option>
+                    <option value="Management">Management Quota</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Entrance Rank</label>
+                  <input type="number" id="kar-exam-rank" value="2500" required>
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <select id="kar-exam-cat">
+                    <option value="General">General</option>
+                    <option value="2A">Category 2A</option>
+                    <option value="2B">Category 2B</option>
+                    <option value="3A">Category 3A</option>
+                    <option value="3B">Category 3B</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Preferred Branch</label>
+                  <select id="kar-branch">
+                    <option value="CSE">Computer Science (CSE)</option>
+                    <option value="AI_DS">AI &amp; Data Science</option>
+                    <option value="IT">Information Technology (IT)</option>
+                    <option value="ECE">Electronics &amp; Comm (ECE)</option>
+                    <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                    <option value="ME">Mechanical Engineering (ME)</option>
+                    <option value="CE">Civil Engineering (CE)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-full margin-top"><i class="fa-solid fa-magnifying-glass"></i> Search &amp; Filter Colleges</button>
+            </form>
+
+            <div class="margin-top" id="kar-colleges-results">
+              <!-- Output rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RAG & AI ASSISTANT TAB -->
+    <section id="tab-rag" class="tab-pane">
+      <div class="section-title">
+        <h2><i class="fa-solid fa-robot"></i> Source-Grounded RAG &amp; Natural Language AI Assistant</h2>
+        <p>Ask admission questions grounded on official JoSAA guidelines, KEA fee structures, and audited placement reports.</p>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Chat Console -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-comments"></i> AI Decision Assistant</h3>
+          </div>
+          <div class="card-body flex-column">
+            <div class="chat-history" id="chat-history-box">
+              <div class="chat-msg bot">
+                <div class="msg-author">ScholarGuide AI Assistant</div>
+                <div class="msg-text">Hello! I am ScholarGuide AI, your Admission &amp; Scholarship RAG Assistant grounded on official JoSAA/KEA verification documents. Select a quick query below or ask any question!</div>
+              </div>
+            </div>
+
+            <div class="quick-pills-wrapper margin-top" style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-accent btn-sm quick-pill" data-prompt="Which affordable CSE colleges fit my rank 4500?"><i class="fa-solid fa-graduation-cap"></i> Affordable CSE Colleges</button>
+              <button class="btn btn-accent btn-sm quick-pill" data-prompt="What are the Karnataka KCET cutoffs & SSP scholarship rules?"><i class="fa-solid fa-location-dot"></i> Karnataka &amp; SSP Scholarships</button>
+              <button class="btn btn-accent btn-sm quick-pill" data-prompt="Which colleges offer the highest placement relative to tuition fee?"><i class="fa-solid fa-trophy"></i> Best ROI Colleges</button>
+              <button class="btn btn-accent btn-sm quick-pill" data-prompt="List top Tier 1 engineering colleges with average package above 15 LPA"><i class="fa-solid fa-star"></i> Top Tier 1 Colleges</button>
+              <button class="btn btn-accent btn-sm quick-pill" data-prompt="What is the fee difference between KCET government quota and COMEDK private quota?"><i class="fa-solid fa-scale-balanced"></i> KCET vs COMEDK Fees</button>
+              <button class="btn btn-accent btn-sm quick-pill" data-prompt="What are the eligibility criteria and documents required for JoSAA counseling?"><i class="fa-solid fa-file-contract"></i> JoSAA Eligibility &amp; Docs</button>
+            </div>
+
+            <div class="grid-2col margin-top-sm" style="gap:10px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label style="font-size:0.78rem;"><i class="fa-solid fa-microchip"></i> Model Mode (Closed vs Open-Weight)</label>
+                <select id="chat-model-mode">
+                  <option value="auto">Auto (Gemini → Local RAG)</option>
+                  <option value="gemini">Closed API: Gemini</option>
+                  <option value="open_weight">Open-Weight: LLaMA / Mistral (HF)</option>
+                  <option value="local_rag">Local Structured RAG</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label style="font-size:0.78rem;"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Strategy</label>
+                <select id="chat-prompt-strategy">
+                  <option value="few_shot_cot">Few-Shot + Chain-of-Thought</option>
+                  <option value="few_shot">Few-Shot Structured</option>
+                  <option value="zero_shot">Zero-Shot Direct</option>
+                </select>
+              </div>
+            </div>
+
+            <form id="form-chat" class="chat-input-wrapper margin-top-sm" action="#tab-rag">
+              <input type="text" id="chat-input" placeholder="e.g. Which affordable CSE colleges fit my rank 4500?" required>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+
+        <!-- RAG Source Inspection Console -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-passport"></i> RAG Source Verification Panel</h3>
+          </div>
+          <div class="card-body">
+            <div id="rag-sources-container">
+              <p class="placeholder-text">Source citations and document verification metadata will appear here when querying official documents.</p>
+            </div>
+            <hr style="border-color:rgba(148,163,184,0.18);margin:16px 0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h4 style="margin:0;"><i class="fa-solid fa-chart-simple text-accent"></i> Prompt Evaluation Matrix</h4>
+              <button type="button" id="btn-run-eval" class="btn btn-accent btn-sm"><i class="fa-solid fa-play"></i> Run Benchmark</button>
+            </div>
+            <div id="eval-matrix-container" class="margin-top-sm">
+              <p class="placeholder-text" style="font-size:0.82rem;">Click "Run Benchmark" to compare Zero-Shot, Few-Shot, and Chain-of-Thought strategies on Accuracy, Relevance, Groundedness, Consistency &amp; Safety.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>ScholarGuide AI &mdash; Karnataka Admission &amp; Scholarship RAG Assistant &copy; 2026.</p>
+    </div>
+  </footer>
+
+  <!-- App JavaScript Files -->
+  <script src="/static/js/app.js?v=20261213"></script>
+</body>
+</html>

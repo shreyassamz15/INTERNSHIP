@@ -1,0 +1,28 @@
+services:
+  scholarguide-ai:
+    build: .
+    container_name: scholarguide-ai
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - MLFLOW_TRACKING_URI=file:///app/mlruns
+    volumes:
+      - ./mlruns:/app/mlruns
+    restart: unless-stopped
+
+  mlflow-ui:
+    image: python:3.11-slim
+    container_name: scholarguide-mlflow-ui
+    command: >
+      sh -c "pip install --no-cache-dir mlflow>=2.14.0 &&
+             mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri file:///app/mlruns"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+    depends_on:
+      - scholarguide-ai
+    restart: unless-stopped

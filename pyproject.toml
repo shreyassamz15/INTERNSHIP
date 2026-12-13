@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholarguide-ai"
+version = "1.0.0"
+description = "ScholarGuide AI — Karnataka Admission & Scholarship RAG Assistant"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "requests>=2.31.0",
+    "pydantic>=2.6.0",
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.9",
+    "google-genai>=0.1.0",
+    "mlflow>=2.14.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
